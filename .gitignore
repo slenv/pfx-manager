@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+.pnpm-debug.log*
+
+# Compilación y paquetes
+dist/
+build/
+
+# Base de datos local (opcional, pero recomendado ignorar si contiene datos del usuario)
+db/*.db
+db/*.db-journal
+
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Configuración de editor
+.vscode/
+.idea/

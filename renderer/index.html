@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFX Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>PFX Manager</h1>
+                <button id="import-btn" class="btn-primary">
+                    <span class="icon">+</span> Importar
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <ul id="cert-list" class="cert-list">
+                    <!-- Certificates will be listed here -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="welcome-screen" class="empty-state">
+                <div class="empty-icon">📁</div>
+                <h2>Selecciona un certificado</h2>
+                <p>O importa uno nuevo para comenzar el análisis.</p>
+            </div>
+
+            <div id="detail-panel" class="detail-panel hidden">
+                <header class="detail-header">
+                    <div class="header-info">
+                        <h2 id="detail-filename">filename.p12</h2>
+                        <span id="legacy-badge" class="badge hidden">LEGACY</span>
+                    </div>
+                    <div class="header-actions">
+                        <button id="change-pass-btn" class="btn-secondary hidden" title="Cambiar contraseña guardada">🔑</button>
+                        <button id="analyze-btn" class="btn-secondary">Analizar</button>
+                        <button id="delete-btn" class="btn-danger">Eliminar</button>
+                    </div>
+                </header>
+
+                <section class="info-grid">
+                    <div class="info-card">
+                        <label>Common Name (CN)</label>
+                        <p id="detail-cn">-</p>
+                    </div>
+                    <div class="info-card">
+                        <label>Issuer</label>
+                        <p id="detail-issuer">-</p>
+                    </div>
+                    <div class="info-card">
+                        <label>Fecha de Expiración</label>
+                        <p id="detail-expiry">-</p>
+                    </div>
+                    <div class="info-card">
+                        <label>path</label>
+                        <p id="detail-path" class="path-text">-</p>
+                    </div>
+                </section>
+
+                <div id="legacy-warning" class="alert alert-warning hidden">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <h3>Cifrado Legacy Detectado</h3>
+                        <p>Este certificado utiliza algoritmos antiguos (RC2/DES) que pueden no ser compatibles con
+                            OpenSSL 3 por defecto.</p>
+                        <div class="alert-actions" style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button id="convert-overwrite-btn" class="btn-success">Sobrescribir Original</button>
+                            <button id="convert-btn" class="btn-outline">Guardar como Nuevo...</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-footer">
+                    <button id="export-pem-btn" class="btn-outline">Exportar a PEM</button>
+                    <button id="export-p12-btn" class="btn-outline">Exportar a PFX/P12 Moderno</button>
+                </div>
+
+                <section class="log-section">
+                    <h3>OpenSSL Output</h3>
+                    <div id="log-console" class="log-console">
+                        <code id="log-content">Esperando análisis...</code>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Contraseña del Certificado</h3>
+            <p>Ingresa la contraseña para desbloquear el archivo.</p>
+            <div class="password-input-wrapper" style="position: relative; margin-bottom: 24px;">
+                <input type="password" id="cert-password" placeholder="Contraseña" style="margin-bottom: 0; padding-right: 40px;">
+                <button id="toggle-password" type="button" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-secondary); font-size: 1.2rem;">Ver</button>
+            </div>
+            <div class="modal-options" style="margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="remember-password" style="width: auto; margin: 0;">
+                <label for="remember-password" style="color: var(--text-secondary); font-size: 0.85rem; cursor: pointer;">Recordar contraseña</label>
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-outline">Cancelar</button>
+                <button id="modal-confirm" class="btn-primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Procesando...</p>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

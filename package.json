@@ -1,0 +1,50 @@
+{
+  "name": "pfx-manager",
+  "version": "1.0.0",
+  "description": "Herramienta para gestionar certificados digitales PFX/P12.",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-rebuild",
+    "build": "electron-builder",
+    "dist": "pnpm build"
+  },
+  "keywords": [],
+  "author": "Lino Palomino <kanethplayer@gmail.com>",
+  "homepage": "https://github.com/slenv/pfx-manager",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.2",
+  "build": {
+    "appId": "com.pfxmanager.app",
+    "productName": "PFX Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "bin/*",
+      "openssl-legacy.cnf"
+    ],
+    "files": [
+      "**/*",
+      "bin/openssl",
+      "openssl-legacy.cnf"
+    ],
+    "linux": {
+      "maintainer": "Lino Palomino <kanethplayer@gmail.com>",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.5.0",
+    "electron-builder": "^26.8.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0"
+  }
+}
