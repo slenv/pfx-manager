@@ -24,6 +24,11 @@ class OpenSSLService {
 
         if (os.platform() === 'win32') {
             this.binPath += '.exe';
+            // en windows el provider legacy (legacy.dll) no está en el MODULESDIR
+            // compilado, así que lo localizamos junto al binario con OPENSSL_MODULES
+            this.modulePath = path.join(path.dirname(this.binPath), 'ossl-modules');
+        } else {
+            this.modulePath = null;
         }
 
         // verificamos si el binario existe, si no, intentamos usar el del sistema (solo para desarrollo)
@@ -39,6 +44,7 @@ class OpenSSLService {
                 env: {
                     ...process.env,
                     OPENSSL_CONF: this.configPath,
+                    ...(this.modulePath ? { OPENSSL_MODULES: this.modulePath } : {}),
                     ...env
                 }
             };

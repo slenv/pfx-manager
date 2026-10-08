@@ -1,0 +1,42 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Windows installer (NSIS)
+        run: pnpm build:win
+
+      - name: Clean output (keep only the installer)
+        run: |
+          cd dist
+          Get-ChildItem -Recurse -File | Where-Object { $_.Name -notlike '*Setup*.exe' } | Remove-Item -Force
+          Get-ChildItem -Recurse -Directory | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pfx-manager-windows-installer
+          path: dist/*Setup*.exe
+          if-no-files-found: error

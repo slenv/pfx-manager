@@ -7,6 +7,8 @@
     "start": "electron .",
     "postinstall": "electron-rebuild",
     "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
     "dist": "pnpm build"
   },
   "keywords": [],
@@ -22,14 +24,25 @@
     },
     "asar": true,
     "asarUnpack": [
-      "bin/*",
+      "bin/**/*",
       "openssl-legacy.cnf"
     ],
     "files": [
       "**/*",
-      "bin/openssl",
+      "bin/**/*",
       "openssl-legacy.cnf"
     ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "PFX Manager"
+    },
     "linux": {
       "maintainer": "Lino Palomino <kanethplayer@gmail.com>",
       "target": [
